@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quad — Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #000;
+    --surface: #0f0f0f;
+    --surface2: #1a1a1a;
+    --border: #222;
+    --accent: #0A84FF;
+    --accent-dim: rgba(10, 132, 255, 0.12);
+    --text: #fff;
+    --text-sec: #666;
+    --text-ter: #444;
+    --green: #30D158;
+    --radius: 12px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ── Layout ── */
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ── Header ── */
+  header {
+    padding: 64px 0 48px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .wordmark {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .wordmark::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  header h1 {
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  header h1 strong {
+    font-weight: 500;
+  }
+
+  header p {
+    font-size: 15px;
+    color: var(--text-sec);
+    max-width: 440px;
+  }
+
+  /* ── Contact card ── */
+  .contact-card {
+    margin: 40px 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--accent-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-icon svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--accent);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .contact-body p {
+    font-size: 13px;
+    color: var(--text-sec);
+    margin-bottom: 4px;
+  }
+
+  .contact-body a {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .contact-note {
+    font-size: 12px;
+    color: var(--text-ter);
+    margin-top: 4px;
+  }
+
+  /* ── Sections ── */
+  section {
+    padding: 48px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  section:last-of-type {
+    border-bottom: none;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-ter);
+    margin-bottom: 24px;
+  }
+
+  /* ── FAQ ── */
+  .faq-item {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .faq-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .faq-item:first-child {
+    padding-top: 0;
+  }
+
+  .faq-q {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .faq-a {
+    font-size: 14px;
+    color: var(--text-sec);
+    line-height: 1.65;
+  }
+
+  /* ── Privacy pills ── */
+  .privacy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .privacy-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+
+  .privacy-item .label {
+    font-size: 12px;
+    color: var(--text-ter);
+    margin-bottom: 4px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  .privacy-item .value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--green);
+  }
+
+  /* ── Footer ── */
+  footer {
+    padding: 40px 0 64px;
+  }
+
+  footer p {
+    font-size: 13px;
+    color: var(--text-ter);
+    line-height: 1.8;
+  }
+
+  /* ── Fade-in ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  header, section, footer {
+    animation: fadeUp 0.5s ease both;
+  }
+
+  section:nth-of-type(1) { animation-delay: 0.05s; }
+  section:nth-of-type(2) { animation-delay: 0.1s; }
+  section:nth-of-type(3) { animation-delay: 0.15s; }
+  footer { animation-delay: 0.2s; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="wordmark">Quad — Gym Tracker</div>
+    <h1>How can we<br><strong>help you?</strong></h1>
+    <p>Support for Quad on iPhone. No account needed to get help.</p>
+
+    <div class="contact-card">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+      </div>
+      <div class="contact-body">
+        <p>Email support</p>
+        <a href="mailto:support@quadapp.io">support@quadapp.io</a>
+        <p class="contact-note">We typically respond within 48 hours.</p>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-label">FAQ</div>
+
+    <div class="faq-item">
+      <div class="faq-q">How do I export my workout data?</div>
+      <div class="faq-a">Go to <strong style="color:#fff; font-weight:500;">Settings → Data → Export Data</strong>. Your full workout history will download as a CSV file that you can open in any spreadsheet app.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Is my data backed up?</div>
+      <div class="faq-a">All data is stored locally on your device. iCloud Sync is coming in v1.1 and will be free for all users. In the meantime, use CSV Export as your backup.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Do I need an account to use Quad?</div>
+      <div class="faq-a">No. Quad requires no account, no sign-in, and no email address. Open the app and start lifting.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">How does the rest timer work?</div>
+      <div class="faq-a">The rest timer starts automatically when you log a set. Tap <strong style="color:#fff; font-weight:500;">+30s</strong> to extend it. After 10 or more sessions, Quad's adaptive timer learns your rest patterns and adjusts automatically.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">How do I set up Siri Shortcuts?</div>
+      <div class="faq-a">Go to <strong style="color:#fff; font-weight:500;">Settings → Siri Shortcuts</strong>. You can add shortcuts to start a specific routine, continue your last workout, or check recent history — directly from Siri or the Shortcuts app.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">How do I add a custom exercise?</div>
+      <div class="faq-a">Tap <strong style="color:#fff; font-weight:500;">Exercises</strong> from the home screen, then tap <strong style="color:#fff; font-weight:500;">+ Create Exercise</strong>. Set the name, muscle group, and equipment type. Custom exercises appear alongside the built-in library everywhere in the app.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Can I edit a workout after I finish it?</div>
+      <div class="faq-a">Yes. Go to <strong style="color:#fff; font-weight:500;">History</strong>, tap the workout, and tap <strong style="color:#fff; font-weight:500;">Edit</strong>. You can modify sets, weights, and reps after the fact.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Privacy</div>
+    <div class="privacy-grid">
+      <div class="privacy-item">
+        <div class="label">Data stored</div>
+        <div class="value">On your device</div>
+      </div>
+      <div class="privacy-item">
+        <div class="label">Account required</div>
+        <div class="value">Never</div>
+      </div>
+      <div class="privacy-item">
+        <div class="label">Works offline</div>
+        <div class="value">Always</div>
+      </div>
+      <div class="privacy-item">
+        <div class="label">Data sold</div>
+        <div class="value" style="color: #FF453A;">Never</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      Quad — Gym Tracker &nbsp;·&nbsp; iOS<br>
+      <a href="mailto:support@quadapp.io">support@quadapp.io</a>
+    </p>
+  </footer>
+
+</div>
+</body>
+</html>
